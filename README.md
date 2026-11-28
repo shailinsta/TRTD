@@ -1,501 +1,483 @@
-TRTD: Temporal Riemannian Trust Deformation
+# TRTD: Temporal Riemannian Trust Deformation
 
-Research code for drift-adaptive continuous verification in federated network intrusion detection.
+**Research code for drift-adaptive continuous verification in federated network intrusion detection.**
 
-This repository contains the implementation and experimental notebook for TRTD, a framework that studies continuous Zero-Trust verification when network traffic changes over time. It represents network behaviour using symmetric positive-definite (SPD) covariance matrices and evaluates changes in behaviour using Riemannian geometry.
+TRTD is a research framework that investigates continuous Zero-Trust verification under changing network traffic conditions. It represents network behaviour using Symmetric Positive-Definite (SPD) covariance matrices and evaluates behavioural changes using Riemannian geometry.
 
-The main implementation is [TRTD_v6.ipynb](TRTD_v6.ipynb). The notebook includes data loading and preprocessing, SPD geometry, federated client/server updates, drift simulation, privacy accounting, detector variants, baselines, evaluation, statistical analysis, and figure/table generation.
+The framework studies how geometric distance, temporal behavioural changes, federated learning, and adaptive trust thresholds can support continuous intrusion detection under concept drift.
 
+**Main implementation:** [`TRTD_v6.ipynb`](TRTD_v6.ipynb)
 
+The notebook contains the complete experimental pipeline, including:
 
-Scope: The experiments use simulated concept drift on public intrusion-detection datasets. They do not establish performance on live production traffic.
+- Dataset loading and preprocessing
+- SPD manifold geometry
+- Federated client/server updates
+- Concept drift simulation
+- Privacy accounting
+- Detector variants and federated baselines
+- Performance evaluation
+- Statistical analysis
+- Figure and table generation
 
-Research objectives
+> **Research scope:** Experiments use simulated concept drift on publicly available intrusion-detection datasets. They do not establish performance on live production network traffic.
 
-The experiments investigate:
+---
 
+## Table of Contents
 
+- [Research Objectives](#research-objectives)
+- [Methods](#methods)
+- [Datasets](#datasets)
+- [Experimental Setup](#experimental-setup)
+- [Installation](#installation)
+- [Running the Notebook](#running-the-notebook)
+- [Data and Output Directories](#data-and-output-directories)
+- [Smoke Test and Full Experiments](#smoke-test-and-full-experiments)
+- [Experimental Results](#experimental-results)
+- [Generated Outputs](#generated-outputs)
+- [Reproducibility](#reproducibility)
+- [Limitations](#limitations)
+- [Citation](#citation)
+- [Contact](#contact)
 
+---
 
+## Research Objectives
 
-Continuous session verification under changing network conditions.
+The experiments investigate the following research questions:
 
+1. How can continuous session verification be maintained under changing network conditions?
+2. What contributions do Riemannian geometric distance, temporal residuals, and adaptive thresholds make to intrusion detection?
+3. How effectively can federated detection operate across heterogeneous network clients?
+4. What is the impact of low-rank communication and Gaussian privacy noise on detection performance?
+5. How does TRTD compare with label-free federated anomaly-detection baselines?
+6. Can row-level trust estimation improve detection through the TRTD-R extension?
 
+## Methods
 
-The contribution of geometric distance, temporal residuals, and adaptive thresholds.
+The repository evaluates two related methods.
 
+### 1. TRTD v2
 
+TRTD v2 is a session-level detection method combining:
 
-Federated detection across heterogeneous clients.
+- Affine-Invariant Riemannian Distance (AIRM)
+- Outward temporal deformation residual
+- Drift-adaptive decision threshold
 
+It evaluates deviations from a benign behavioural reference while incorporating temporal information about changes in network behaviour.
 
+### 2. TRTD-R
 
-The effect of low-rank communication and Gaussian privacy noise.
+TRTD-R is a refined row-level method based on a federated mixture of Gaussian components with SPD covariance matrices.
 
+Its main components include:
 
+- Federated Gaussian mixture modelling
+- SPD covariance matrices
+- Row-level likelihood evidence
+- Geodesic state tracking
+- Peer-reference trust calibration
+- Adaptive decision thresholds
 
-Comparison with label-free federated anomaly-detection baselines.
+TRTD-R uses row-level evidence and a peer reference to reduce false isolation during common drift.
 
+### Federated Baselines
 
+The notebook also implements the following label-free federated anomaly-detection baselines:
 
-Row-level trust estimation using the TRTD-R extension.
+| Baseline | Description |
+|---|---|
+| Fed-Mahalanobis | Federated Mahalanobis-distance-based detection |
+| Fed-IsolationForest | Federated Isolation Forest detection |
+| Fed-Autoencoder | Federated reconstruction-based anomaly detection |
 
-Methods
+**Important methodological distinction:** TRTD v2 and TRTD-R are separate methods. The TRTD-R headline verifier does not use the parallel-transported temporal residual as its trust-score evidence. Temporal information enters through geodesic state tracking and the adaptive threshold.
 
-The repository evaluates two related methods:
+---
 
+## Datasets
 
+The default experimental configuration uses four publicly available intrusion-detection datasets.
 
+| Dataset | Domain | Source |
+|---|---|---|
+| UNSW-NB15 | Network intrusion detection | [Dataset files](https://github.com/Nir-J/ML-Projects/tree/master/UNSW-Network_Packet_Classification) |
+| NF-CSE-CIC-IDS2018 | Network intrusion detection | [Kaggle](https://www.kaggle.com/datasets/dhoogla/nfcsecicids2018v2) |
+| CIDDS-001 | Cloud network intrusion detection | [Kaggle](https://www.kaggle.com/datasets/dhoogla/cidds001) |
+| Edge-IIoTset | IoT/IIoT cybersecurity | [Kaggle](https://www.kaggle.com/datasets/mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot) |
 
+### Dataset Retrieval
 
-TRTD v2: A session-level method that combines affine-invariant Riemannian distance, an outward temporal residual, and a drift-adaptive decision threshold.
+The notebook supports automatic dataset retrieval:
 
+- UNSW-NB15 CSV files are downloaded directly.
+- Kaggle-hosted datasets are retrieved using `kagglehub`.
+- Existing local dataset files are reused when available.
 
+If automatic retrieval fails, download the required files from the linked sources and place them under the configured data directory.
 
-TRTD-R: A refined row-level method based on a federated mixture of Gaussian components with SPD covariance matrices. It uses row-level likelihood evidence and a peer reference to reduce false isolation during common drift.
+Dataset access and usage remain subject to the respective providers' terms and licenses.
 
-The notebook also implements the following label-free federated baselines:
+---
 
+## Experimental Setup
 
+The default configuration includes the following settings:
 
+| Parameter | Value |
+|---|---:|
+| Federated clients | 10 |
+| Warm-up rounds | 3 |
+| Scored rounds | 24 |
+| Rows per window | 80 |
+| Feature dimension | 16 |
+| Low-rank update rank | 6 |
+| Clipping norm | 1.0 |
+| Default noise multiplier | 0.15 |
+| Random seeds | 10 |
+| Drift scenarios | 4 |
 
+### Simulated Drift Scenarios
 
-Fed-Mahalanobis
+The experiments evaluate four concept-drift regimes:
 
+| Drift Regime | Description |
+|---|---|
+| Abrupt | Sudden changes in network traffic distribution |
+| Gradual | Progressive changes in network traffic distribution |
+| Recurring | Previously observed traffic distributions reappear |
+| Stealth | Distance-matched behavioural changes designed to challenge instantaneous geometric detection |
 
+### Experimental Protocol
 
-Fed-IsolationForest
+- Preprocessing parameters are fitted using training data.
+- Calibration uses benign warm-up sessions.
+- Labels are used for evaluation rather than as detector input.
+- The notebook's `CONFIG` dictionary is the source of experimental settings.
+- The configuration is exported as `config.json` together with a configuration hash.
 
+---
 
+## Installation
 
-Fed-Autoencoder
+### 1. Clone the Repository
 
-TRTD v2 and TRTD-R are distinct methods. In particular, the TRTD-R headline verifier does not use the parallel-transported temporal residual as its trust-score evidence; temporal information enters through geodesic state tracking and the adaptive threshold.
-
-Datasets
-
-The default experiment configuration uses four public datasets:
-
-
-
-
-
-
-
-Dataset
-
-
-
-Source
-
-
-
-
-
-UNSW-NB15
-
-
-
-UNSW-NB15 dataset
-
-
-
-
-
-NF-CSE-CIC-IDS2018
-
-
-
-Kaggle dataset mirror
-
-
-
-
-
-CIDDS-001
-
-
-
-Kaggle dataset mirror
-
-
-
-
-
-Edge-IIoTset
-
-
-
-Kaggle dataset
-
-The notebook downloads the UNSW-NB15 CSV files and retrieves the Kaggle-hosted datasets with kagglehub. Existing local dataset files are reused. If automatic retrieval fails, download the required files from the linked sources and place them under the configured data directory.
-
-Dataset access and use remain subject to each provider's terms and license.
-
-Experimental setup
-
-The default configuration in the notebook includes:
-
-
-
-
-
-
-
-Setting
-
-
-
-Value
-
-
-
-
-
-Federated clients
-
-
-
-10
-
-
-
-
-
-Warm-up rounds
-
-
-
-3
-
-
-
-
-
-Scored rounds
-
-
-
-24
-
-
-
-
-
-Rows per window
-
-
-
-80
-
-
-
-
-
-Feature dimension
-
-
-
-16
-
-
-
-
-
-Low-rank update rank
-
-
-
-6
-
-
-
-
-
-Clipping norm
-
-
-
-1.0
-
-
-
-
-
-Default noise multiplier
-
-
-
-0.15
-
-
-
-
-
-Random seeds
-
-
-
-10
-
-
-
-
-
-Drift scenarios
-
-
-
-Abrupt, gradual, recurring, stealth
-
-The four drift scenarios are simulated in the notebook. Preprocessing is fitted using training data, calibration uses benign warm-up sessions, and labels are used for evaluation rather than as detector input.
-
-The notebook's CONFIG dictionary is the source of the experiment settings. It is exported as config.json together with a configuration hash.
-
-Installation
-
-Clone the repository:
-
+```bash
 git clone https://github.com/shailinsta/TRTD.git
 cd TRTD
+```
 
-Install the main Python dependencies:
+### 2. Install Dependencies
 
+Upgrade pip:
+
+```bash
 python -m pip install --upgrade pip
+```
+
+Install the required Python packages:
+
+```bash
 pip install numpy pandas scipy scikit-learn matplotlib jupyter pyarrow kagglehub
+```
 
-The notebook uses Python, NumPy, pandas, SciPy, scikit-learn, and Matplotlib. pyarrow is used for Parquet data, and kagglehub is used to retrieve Kaggle datasets.
+### Dependencies
 
-Running the notebook
+| Package | Purpose |
+|---|---|
+| Python | Main programming environment |
+| NumPy | Numerical computations |
+| Pandas | Dataset processing |
+| SciPy | Scientific computing |
+| Scikit-learn | Machine learning and preprocessing |
+| Matplotlib | Experimental visualizations |
+| Jupyter | Notebook execution |
+| PyArrow | Parquet dataset support |
+| KaggleHub | Kaggle dataset retrieval |
 
-Google Colab
+For Kaggle-hosted datasets, configure your Kaggle credentials before executing the notebook.
 
+---
 
+## Running the Notebook
 
+The primary experimental implementation is:
 
+[`TRTD_v6.ipynb`](TRTD_v6.ipynb)
 
-Open TRTD_v6.ipynb in Google Colab.
+### Option 1: Google Colab
 
+1. Open `TRTD_v6.ipynb` in Google Colab.
+2. Execute the notebook cells sequentially.
+3. Allow Google Drive access if persistent result storage is required.
+4. If Google Drive is unavailable, the notebook continues using temporary Colab runtime storage.
+5. Download `TRTD_results.zip` before the runtime ends if results are stored only in temporary storage.
 
-
-Run the notebook cells in order.
-
-
-
-Allow Google Drive access if you want results saved persistently.
-
-
-
-If Google Drive is unavailable, the notebook continues using the Colab runtime storage.
-
-
-
-Download TRTD_results.zip before the runtime ends if results are stored only on the temporary runtime.
-
-Local Jupyter
+### Option 2: Local Jupyter Notebook
 
 Start Jupyter from the repository directory:
 
+```bash
 jupyter notebook TRTD_v6.ipynb
+```
 
-Run the cells in order. The notebook creates its data and output directories automatically.
+Execute the notebook cells in order.
 
-Data and output directories
+The notebook creates the required data and output directories automatically.
 
-By default, the notebook uses TRTD_data for datasets and TRTD_final_v6 for outputs. You can override these locations with environment variables:
+---
 
-# Linux / macOS
+## Data and Output Directories
+
+By default, the notebook uses:
+
+| Directory | Purpose |
+|---|---|
+| `TRTD_data/` | Downloaded and processed datasets |
+| `TRTD_final_v6/` | Experimental outputs |
+
+You can override these locations using environment variables.
+
+**Linux / macOS**
+
+```bash
 export TRTD_DATA_DIR="/path/to/TRTD_data"
 export TRTD_OUT_DIR="/path/to/TRTD_results"
+```
 
-# Windows PowerShell
+**Windows PowerShell**
+
+```powershell
 $env:TRTD_DATA_DIR="D:\TRTD_data"
 $env:TRTD_OUT_DIR="D:\TRTD_results"
+```
 
-Smoke test and full experiments
+---
 
-The notebook includes a smoke-test mode to check that the pipeline runs.
+## Smoke Test and Full Experiments
 
-To enable it, set SMOKE_TEST = True in the notebook or set:
+The notebook includes a smoke-test mode for checking whether the experimental pipeline executes correctly.
 
+### Smoke Test
+
+Enable smoke-test mode by setting:
+
+```python
+SMOKE_TEST = True
+```
+
+Alternatively, set the environment variable:
+
+```bash
 TRTD_SMOKE_TEST=1
+```
 
-Smoke-test mode uses synthetic data. Its outputs are watermarked and must not be used as research findings, paper results, or submission evidence.
+Smoke-test mode uses synthetic data to verify pipeline execution.
 
-For the full experiment, keep SMOKE_TEST = False (the default). The notebook attempts to load the configured real datasets. If a dataset is unavailable, it reports the failure and skips that dataset; it does not silently replace missing real data with synthetic data.
+> **Warning:** Smoke-test outputs are watermarked and must not be used as research findings, manuscript results, or submission evidence.
 
-Before reporting results, check the final notebook status and confirm that:
+### Full Experiments
 
+For the complete experimental campaign, keep:
 
+```python
+SMOKE_TEST = False
+```
 
+This is the default setting.
 
+The notebook attempts to load the configured real datasets. If a dataset is unavailable, it reports the failure and skips that dataset rather than silently replacing missing real data with synthetic data.
 
-All four datasets were loaded.
+### Verification Before Reporting Results
 
+Before reporting experimental findings, verify that:
 
+- All four datasets were successfully loaded.
+- The experimental campaign completed.
+- The configuration hash was recorded.
+- The final output reports `SYNTHETIC numbers: False`.
 
-The campaign completed.
+---
 
+## Experimental Results
 
+The corrected manuscript reports results from the TRTD v6 experimental campaign using:
 
-The configuration hash is recorded.
+- 4 datasets
+- 4 simulated drift regimes
+- 10 confirmatory random seeds
+- 3,880 recorded experimental runs
 
+**Configuration hash:** `302aa743a2c2`
 
+### Selected Findings
 
-The output reports SYNTHETIC numbers: False.
+#### Full TRTD v2
 
-Results
+The manuscript reports an overall mean Matthews Correlation Coefficient (MCC) of:
 
-The corrected manuscript reports results from the v6 campaign using four datasets, four simulated drift regimes, and ten confirmatory seeds (3,880 recorded runs; configuration hash 302aa743a2c2).
+**0.346**
 
-Selected findings reported in the manuscript:
+#### TRTD v2 Ablation Study
 
+| Method | Overall MCC |
+|---|---:|
+| Full TRTD v2 | 0.346 |
+| Distance-only | 0.375 |
 
+Although distance-only achieves a higher overall MCC, the temporal residual improves performance under distance-matched stealth drift.
 
+| Method | Stealth MCC |
+|---|---:|
+| Full TRTD v2 | 0.271 |
+| Distance-only | 0.167 |
 
+This indicates that temporal information provides additional detection value in the specifically evaluated stealth-drift scenario, although it does not improve overall MCC.
 
-Full TRTD v2: Mean MCC of 0.346 across datasets and drift regimes.
+#### TRTD-R
 
+The manuscript reports:
 
+| Metric | Result |
+|---|---:|
+| Overall MCC | 0.816 ± 0.013 |
+| Stealth MCC | 0.587 ± 0.038 |
 
-TRTD v2 ablation: Distance-only achieves a higher overall MCC (0.375) than Full TRTD v2 (0.346). The temporal residual improves MCC under distance-matched stealth drift (0.271 versus 0.167 for distance-only), but does not improve overall MCC.
+#### Federated Baseline Comparison
 
+| Method | Mean MCC |
+|---|---:|
+| Fed-Mahalanobis | 0.625 |
+| Fed-IsolationForest | 0.750 |
+| Fed-Autoencoder | 0.763 |
+| **TRTD-R** | **0.816 ± 0.013** |
 
+In this headline comparison, the baselines receive no privacy noise and TRTD-R is also evaluated without noise.
 
-TRTD-R: Mean MCC of 0.816 ± 0.013, with 0.587 ± 0.038 under stealth drift.
+#### Privacy Analysis
 
+For Full TRTD v2, the manuscript reports:
 
+| Parameter | Value |
+|---|---:|
+| Noise multiplier (σ) | 1.0 |
+| Privacy budget (ε) | 37 |
+| Privacy parameter (δ) | 10⁻⁵ |
+| Releases per client | 27 |
 
-Baseline comparison: The manuscript reports mean MCC values of 0.625 for Fed-Mahalanobis, 0.750 for Fed-IsolationForest, and 0.763 for Fed-Autoencoder. In this headline comparison, the baselines receive no privacy noise and TRTD-R is also evaluated without noise.
+These findings should be interpreted alongside the experimental conditions and limitations described in the manuscript.
 
+In particular:
 
+- All concept drift is simulated.
+- The stealth scenario is constructed to match the instantaneous distance signal.
+- The privacy accountant's guarantee depends on the specified adjacency and participation assumptions.
+- TRTD-R's headline baseline comparison is conducted without privacy noise.
 
-Privacy analysis: For Full TRTD v2, the manuscript reports an accountant value of ε = 37 per client at noise multiplier σ = 1, after 27 releases with δ = 10⁻⁵.
+---
 
-These results should be interpreted with the experimental conditions and limitations described in the manuscript. In particular, all drift is simulated, the stealth scenario is constructed to match the distance signal, and the privacy accountant's guarantee depends on its stated adjacency and participation assumptions.
+## Generated Outputs
 
-Generated outputs
+The notebook writes experimental results to the configured output directory.
 
-The notebook writes results to the configured output directory. Main outputs include:
+The expected output structure is:
 
+```text
 TRTD_final_v6/
+│
 ├── tables/
 │   ├── *.csv
 │   └── all_tables.xlsx
+│
 ├── figures/
 │   └── *.png
+│
 ├── cache/
+│
 ├── config.json
 ├── environment.json
 ├── runs.jsonl
+│
 └── TRTD_results.zip
+```
 
+### Output Description
 
+| File / Directory | Description |
+|---|---|
+| `tables/` | Generated experimental tables |
+| `figures/` | Generated figures saved at 200 DPI |
+| `cache/` | Processed dataset files |
+| `config.json` | Experiment configuration and hash |
+| `environment.json` | Software and runtime environment details |
+| `runs.jsonl` | Run-level records and experiment-resume information |
+| `TRTD_results.zip` | Packaged experimental tables, figures, and metadata |
 
+---
 
+## Reproducibility
 
-tables/ contains generated experiment tables.
+To reproduce the reported experimental campaign:
 
+1. Use the committed `TRTD_v6.ipynb` and record its version.
+2. Keep `SMOKE_TEST = False`.
+3. Preserve `config.json`, `environment.json`, and `runs.jsonl`.
+4. Record dataset versions and any manual download steps.
+5. Keep the random seed list and experimental configuration unchanged.
+6. Verify that all expected datasets were successfully loaded.
+7. Confirm that the complete experimental campaign finished.
+8. Report mean and standard deviation over seeds as defined by the notebook's tables and figures.
+9. Do not use smoke-test results as experimental evidence.
 
+### Statistical Analysis
 
-figures/ contains generated figures (saved at 200 dpi).
+For paired comparisons, the random seed is the unit of replication.
 
+The notebook reports:
 
+- Paired differences
+- Exact sign-flip permutation tests
+- Bootstrap confidence intervals over seeds
+- Holm-adjusted p-values
 
-cache/ stores processed dataset files.
+Friedman and Nemenyi analyses over dataset-by-drift cells are treated as descriptive analyses.
 
+---
 
+## Limitations
 
-config.json records the experiment configuration and hash.
+The current experimental evaluation has the following limitations:
 
+1. Concept drift is simulated; live network traffic is not evaluated.
+2. The impact of detection decisions on service availability and user experience is not measured.
+3. Scalability beyond the evaluated client and update settings remains to be established.
+4. The distance-matched stealth scenario is designed around the distance signal and may favour temporal-residual methods.
+5. Privacy guarantees must be interpreted under the notebook's specified add/remove client-round adjacency, clipping, release-count, and no-subsampling assumptions.
+6. TRTD-R's headline baseline comparison is conducted without privacy noise and should not be interpreted as a private-method comparison.
 
+---
 
-environment.json records software and runtime environment details.
+## Citation
 
+The associated research manuscript is titled:
 
+**Temporal Riemannian Trust Assessment for Drift-Adaptive Continuous Verification in Federated Intrusion Detection.**
 
-runs.jsonl stores run-level records and supports resuming completed runs.
+Please cite the manuscript and this repository when using this work.
 
 
+---
 
-TRTD_results.zip packages the tables, figures, and run metadata.
+## Contact
 
-Reproducibility
+For questions regarding the implementation, experimental methodology, or research findings, please open an issue in this repository:
 
-For reproducible experiments:
+[https://github.com/shailinsta/TRTD](https://github.com/shailinsta/TRTD)
 
+---
 
-
-
-
-Use the committed TRTD_v6.ipynb and record its version.
-
-
-
-Keep SMOKE_TEST=False.
-
-
-
-Preserve config.json, environment.json, and runs.jsonl.
-
-
-
-Record the dataset versions and any manual download steps.
-
-
-
-Keep the random seed list and configuration unchanged when reproducing the reported campaign.
-
-
-
-Confirm that all expected datasets loaded and that the campaign completed.
-
-
-
-Report mean and standard deviation over seeds as defined by the notebook's tables and figures.
-
-
-
-Do not treat smoke-test results as experimental evidence.
-
-For paired comparisons, the seed is the unit of replication. The notebook reports paired differences, exact sign-flip permutation tests, bootstrap confidence intervals over seeds, and Holm-adjusted p-values. Friedman and Nemenyi analyses over dataset-by-drift cells are treated as descriptive.
-
-Limitations
-
-
-
-
-
-Drift is simulated; live network traffic is not evaluated.
-
-
-
-The effect of detection decisions on service availability and user experience is not measured.
-
-
-
-Scalability beyond the evaluated client and update settings remains to be established.
-
-
-
-The distance-matched stealth scenario is designed around the distance signal and may favour temporal-residual methods.
-
-
-
-Privacy guarantees should be interpreted under the notebook's specified add/remove client-round adjacency, clipping, release count, and no-subsampling assumptions.
-
-
-
-TRTD-R's headline baseline comparison is conducted without privacy noise; it should not be interpreted as a private-method comparison.
-
-Citation
-
-The associated manuscript is titled:
-
-Temporal Riemannian Trust Assessment for Drift-Adaptive Continuous Verification in Federated Intrusion Detection.
-
-Please cite the manuscript and this repository when using the work. Add the final author list, publication venue, year, DOI, and repository release/tag when those details are confirmed.
-
-Contact
-
-For questions about the implementation or research, please open an issue in this repository.
+**Repository:** [shailinsta/TRTD](https://github.com/shailinsta/TRTD)  
+**Main Implementation:** `TRTD_v6.ipynb`  
+**Research Area:** Federated Learning · Riemannian Geometry · Concept Drift · Intrusion Detection · Zero-Trust Security
