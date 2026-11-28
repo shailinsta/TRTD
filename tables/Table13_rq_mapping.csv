@@ -1,0 +1,8 @@
+RQ,Question,Evidence,Result,Verdict
+RQ1,Does the temporal residual improve detection over distance-only?,"Tables 6, 7, 9, 11","MCC Full 0.346 vs Distance-only 0.375; Δ = -0.029 [95% CI -0.040, -0.016], Holm p = 0.0234",Contradicted
+RQ2,Does temporal information shorten recovery after drift?,"Tables 6, 9; Fig. 4","Latency Full 2.41 vs Distance-only 2.79 rounds; Δ = -0.38 [95% CI -0.82, +0.08], Holm p = 0.215",Not supported (no significant difference)
+RQ3,Does the drift-adaptive threshold reduce false isolation?,"Tables 6, 9; Fig. 4","FIR Full 0.050 vs Fixed 0.054; Δ = -0.004 [95% CI -0.005, -0.004], Holm p = 0.0137",Supported
+RQ4,Does low-rank communication keep utility while cutting payload?,"Tables 8, 9","Payload −24%; MCC Full 0.346 vs Full-rank 0.364; Δ = -0.018 [95% CI -0.022, -0.015], Holm p = 0.0137",Payload reduced by construction; utility significantly lower
+RQ5,Does the temporal residual help under stealth (distance-matched) drift?,"Tables 9, 11","Stealth MCC Full 0.271 vs Distance-only 0.167; Δ = +0.105 [95% CI +0.090, +0.120], Holm p = 0.0137",Supported
+RQ6 (E4),Is TRTD competitive with label-free federated baselines?,"Tables 9b, 17","MCC Full TRTD 0.346 vs best baseline Fed-Autoencoder 0.763; Δ = -0.416 [95% CI -0.427, -0.403], Holm p = 0.0332",Baseline better (significant)
+RQ7 (primary),Does TRTD-R beat the label-free federated baselines?,"Tables 9d, 19","MCC TRTD-R 0.816 vs best baseline Fed-Autoencoder 0.762; Δ = +0.054 [95% CI +0.036, +0.072], Holm p = 0.0059; significantly better than (primary family, Holm over 3): Fed-Mahalanobis, Fed-IsolationForest, Fed-Autoencoder",TRTD-R better (significant)

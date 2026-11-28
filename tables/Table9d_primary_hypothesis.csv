@@ -1,0 +1,4 @@
+Comparison,A,B,Metric,A mean,B mean,Mean difference (A − B),Bootstrap 95% CI low,Bootstrap 95% CI high,Cohen's d_z,Seeds (n),Paired runs,Sign-flip p (exact),Holm-adjusted p (primary family),"Significant (primary, α=0.05)"
+TRTD-R vs Fed-Mahalanobis,TRTD-R,Fed-Mahalanobis,mcc,0.8164,0.6251,0.1913,0.1659,0.2199,4.1395,10,160,0.002,0.0059,True
+TRTD-R vs Fed-IsolationForest,TRTD-R,Fed-IsolationForest,mcc,0.8164,0.7583,0.0582,0.0469,0.0688,3.1061,10,160,0.002,0.0059,True
+TRTD-R vs Fed-Autoencoder,TRTD-R,Fed-Autoencoder,mcc,0.8164,0.7625,0.0539,0.0364,0.0723,1.7564,10,160,0.002,0.0059,True

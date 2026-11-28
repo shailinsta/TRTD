@@ -1,0 +1,4 @@
+A,B,A mean,B mean,Mean difference (A − B),Bootstrap 95% CI low,Bootstrap 95% CI high,Seeds (n),Sign-flip p (exact),Holm-adjusted p,Significant (α=0.05)
+"TRTD-R-DP (compact, σ=0.15)",Fed-Mahalanobis,0.8057,0.6251,0.1806,0.1552,0.2098,10,0.002,0.0059,True
+"TRTD-R-DP (compact, σ=0.15)",Fed-IsolationForest,0.8057,0.7583,0.0474,0.0382,0.0563,10,0.002,0.0059,True
+"TRTD-R-DP (compact, σ=0.15)",Fed-Autoencoder,0.8057,0.7625,0.0431,0.0244,0.0618,10,0.002,0.0059,True

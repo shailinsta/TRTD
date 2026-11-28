@@ -1,0 +1,7 @@
+Variant,Full TRTD,Distance-only,Fixed threshold,Full-rank,No noise,Distance (fixed θ)
+Full TRTD,1.0,0.9998,0.9047,0.5312,0.6566,0.2073
+Distance-only,0.9998,1.0,0.9747,0.7165,0.8231,0.3513
+Fixed threshold,0.9047,0.9747,1.0,0.986,0.9971,0.8231
+Full-rank,0.5312,0.7165,0.986,1.0,1.0,0.9931
+No noise,0.6566,0.8231,0.9971,1.0,1.0,0.9747
+Distance (fixed θ),0.2073,0.3513,0.8231,0.9931,0.9747,1.0

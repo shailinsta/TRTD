@@ -1,0 +1,13 @@
+Dataset,B,TRTD-R,Baseline,Mean difference,Bootstrap 95% CI low,Bootstrap 95% CI high,Seeds (n),Sign-flip p (exact),Holm-adjusted p,Significant (α=0.05)
+UNSW-NB15,Fed-Mahalanobis,0.6204,0.3601,0.2603,0.2316,0.2949,10,0.002,0.0234,True
+UNSW-NB15,Fed-IsolationForest,0.6204,0.553,0.0674,0.0411,0.0893,10,0.0059,0.0293,True
+UNSW-NB15,Fed-Autoencoder,0.6204,0.5372,0.0832,0.0671,0.1031,10,0.002,0.0234,True
+NF-CSE-CIC-IDS2018,Fed-Mahalanobis,0.8635,0.6373,0.2263,0.1392,0.3184,10,0.002,0.0234,True
+NF-CSE-CIC-IDS2018,Fed-IsolationForest,0.8635,0.8598,0.0037,-0.0053,0.0136,10,0.498,0.498,False
+NF-CSE-CIC-IDS2018,Fed-Autoencoder,0.8635,0.8267,0.0369,0.0252,0.0472,10,0.0039,0.0273,True
+CIDDS-001,Fed-Mahalanobis,0.8156,0.6429,0.1728,0.1146,0.2288,10,0.002,0.0234,True
+CIDDS-001,Fed-IsolationForest,0.8156,0.6772,0.1385,0.1059,0.1702,10,0.002,0.0234,True
+CIDDS-001,Fed-Autoencoder,0.8156,0.8035,0.0122,-0.0031,0.0266,10,0.166,0.332,False
+Edge-IIoTset,Fed-Mahalanobis,0.9662,0.8602,0.106,0.0536,0.1676,10,0.0039,0.0273,True
+Edge-IIoTset,Fed-IsolationForest,0.9662,0.9431,0.0231,0.0091,0.0389,10,0.0137,0.041,True
+Edge-IIoTset,Fed-Autoencoder,0.9662,0.8828,0.0834,0.0396,0.1269,10,0.0078,0.0312,True

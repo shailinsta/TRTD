@@ -1,0 +1,9 @@
+Dataset,Variant,d,Rank,MCC,Transmitted values,Bytes per update,Reduction vs dense,ΔMCC (low-rank − full-rank)
+UNSW-NB15,Full TRTD,16,6,0.258 ± 0.035,102,816,25.0%,
+UNSW-NB15,Full-rank,16,16,0.261 ± 0.043,136,1088,0.0%,-0.003 ± 0.010
+NF-CSE-CIC-IDS2018,Full TRTD,16,6,0.355 ± 0.032,102,816,25.0%,
+NF-CSE-CIC-IDS2018,Full-rank,16,16,0.355 ± 0.033,136,1088,0.0%,0.000 ± 0.009
+CIDDS-001,Full TRTD,15,6,0.357 ± 0.045,96,768,20.0%,
+CIDDS-001,Full-rank,15,15,0.372 ± 0.050,120,960,0.0%,-0.015 ± 0.014
+Edge-IIoTset,Full TRTD,16,6,0.415 ± 0.071,102,816,25.0%,
+Edge-IIoTset,Full-rank,16,16,0.470 ± 0.073,136,1088,0.0%,-0.055 ± 0.015

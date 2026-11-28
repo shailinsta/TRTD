@@ -1,0 +1,36 @@
+Comparison,A,B,Metric,A mean,B mean,Mean difference (A − B),Bootstrap 95% CI low,Bootstrap 95% CI high,Cohen's d_z,Seeds (n),Paired runs,Sign-flip p (exact),Holm-adjusted p,"Significant (Holm, α=0.05)"
+TRTD-R vs Fed-Mahalanobis,TRTD-R,Fed-Mahalanobis,mcc,0.8164,0.6251,0.1913,0.1659,0.2199,4.1395,10,160,0.002,0.0684,False
+TRTD-R vs Fed-Mahalanobis,TRTD-R,Fed-Mahalanobis,mcc (stealth only),0.5873,0.4667,0.1206,0.0783,0.1676,1.5793,10,40,0.002,0.0684,False
+TRTD-R vs Fed-Mahalanobis,TRTD-R,Fed-Mahalanobis,post_drift_mcc,0.7313,0.5444,0.1869,0.1617,0.2137,4.1814,10,160,0.002,0.0684,False
+TRTD-R vs Fed-IsolationForest,TRTD-R,Fed-IsolationForest,mcc,0.8164,0.7583,0.0582,0.0469,0.0688,3.1061,10,160,0.002,0.0684,False
+TRTD-R vs Fed-IsolationForest,TRTD-R,Fed-IsolationForest,mcc (stealth only),0.5873,0.5315,0.0558,0.036,0.0786,1.5317,10,40,0.002,0.0684,False
+TRTD-R vs Fed-IsolationForest,TRTD-R,Fed-IsolationForest,post_drift_mcc,0.7313,0.6533,0.0781,0.0641,0.091,3.3412,10,160,0.002,0.0684,False
+TRTD-R vs Fed-Autoencoder,TRTD-R,Fed-Autoencoder,mcc,0.8164,0.7625,0.0539,0.0364,0.0723,1.7564,10,160,0.002,0.0684,False
+TRTD-R vs Fed-Autoencoder,TRTD-R,Fed-Autoencoder,mcc (stealth only),0.5873,0.5138,0.0735,0.0383,0.1102,1.2061,10,40,0.0059,0.0938,False
+TRTD-R vs Fed-Autoencoder,TRTD-R,Fed-Autoencoder,post_drift_mcc,0.7313,0.6301,0.1012,0.0732,0.1315,2.035,10,160,0.002,0.0684,False
+TRTD-R vs Full TRTD (v2),TRTD-R,Full TRTD,mcc,0.8164,0.3462,0.4702,0.4573,0.4835,20.9601,10,160,0.002,0.0684,False
+TRTD-R vs Full TRTD (v2),TRTD-R,Full TRTD,mcc (stealth only),0.5873,0.2713,0.316,0.2915,0.3366,8.2275,10,40,0.002,0.0684,False
+"Ablation: TRTD-R-DP (compact, σ=0.15)","TRTD-R-DP (compact, σ=0.15)",TRTD-R,mcc,0.8057,0.8164,-0.0108,-0.016,-0.0056,-1.2107,10,160,0.0039,0.0703,False
+"Ablation: TRTD-R-DP (compact, σ=0.15)","TRTD-R-DP (compact, σ=0.15)",TRTD-R,mcc (stealth only),0.5963,0.5873,0.009,-0.0088,0.025,0.3106,10,40,0.3535,1.0,False
+"Ablation: TRTD-R-DP (compact, σ=0.5)","TRTD-R-DP (compact, σ=0.5)",TRTD-R,mcc,0.6261,0.8164,-0.1903,-0.2169,-0.1627,-4.1137,10,160,0.002,0.0684,False
+"Ablation: TRTD-R-DP (compact, σ=0.5)","TRTD-R-DP (compact, σ=0.5)",TRTD-R,mcc (stealth only),0.4473,0.5873,-0.14,-0.1948,-0.0796,-1.4163,10,40,0.0059,0.0938,False
+Ablation: TRTD-R: v5 design,TRTD-R: v5 design,TRTD-R,mcc,0.7995,0.8164,-0.0169,-0.0238,-0.0097,-1.3923,10,160,0.0039,0.0703,False
+Ablation: TRTD-R: v5 design,TRTD-R: v5 design,TRTD-R,mcc (stealth only),0.5931,0.5873,0.0058,-0.0214,0.0334,0.1244,10,40,0.6992,1.0,False
+Ablation: TRTD-R: no single-state view,TRTD-R: no single-state view,TRTD-R,mcc,0.8138,0.8164,-0.0027,-0.0087,0.0034,-0.2575,10,160,0.4277,1.0,False
+Ablation: TRTD-R: no single-state view,TRTD-R: no single-state view,TRTD-R,mcc (stealth only),0.594,0.5873,0.0067,-0.0164,0.0279,0.1775,10,40,0.5859,1.0,False
+Ablation: TRTD-R: q75 aggregate (no soft exceedance),TRTD-R: q75 aggregate (no soft exceedance),TRTD-R,mcc,0.793,0.8164,-0.0234,-0.0328,-0.0144,-1.474,10,160,0.002,0.0684,False
+Ablation: TRTD-R: q75 aggregate (no soft exceedance),TRTD-R: q75 aggregate (no soft exceedance),TRTD-R,mcc (stealth only),0.5753,0.5873,-0.012,-0.037,0.0141,-0.2761,10,40,0.3945,1.0,False
+Ablation: TRTD-R: no peer reference,TRTD-R: no peer reference,TRTD-R,mcc,0.8076,0.8164,-0.0088,-0.0135,-0.0051,-1.1998,10,160,0.002,0.0684,False
+Ablation: TRTD-R: no peer reference,TRTD-R: no peer reference,TRTD-R,mcc (stealth only),0.5684,0.5873,-0.0189,-0.0269,-0.011,-1.3942,10,40,0.002,0.0684,False
+Ablation: TRTD-R: band isolation rule,TRTD-R: band isolation rule,TRTD-R,mcc,0.8163,0.8164,-0.0001,-0.0005,0.0003,-0.1729,10,160,0.6562,1.0,False
+Ablation: TRTD-R: band isolation rule,TRTD-R: band isolation rule,TRTD-R,mcc (stealth only),0.5868,0.5873,-0.0005,-0.0013,0.0,-0.4673,10,40,0.5,1.0,False
+Ablation: TRTD-R: single state only (M=1),TRTD-R: single state only (M=1),TRTD-R,mcc,0.8148,0.8164,-0.0016,-0.0066,0.0034,-0.1845,10,160,0.5684,1.0,False
+Ablation: TRTD-R: single state only (M=1),TRTD-R: single state only (M=1),TRTD-R,mcc (stealth only),0.6078,0.5873,0.0205,0.0011,0.0408,0.6026,10,40,0.0879,1.0,False
+Ablation: TRTD-R: fixed M=8,TRTD-R: fixed M=8,TRTD-R,mcc,0.8164,0.8164,-0.0001,-0.0027,0.0022,-0.0133,10,160,0.9785,1.0,False
+Ablation: TRTD-R: fixed M=8,TRTD-R: fixed M=8,TRTD-R,mcc (stealth only),0.5694,0.5873,-0.0179,-0.0305,-0.0048,-0.8182,10,40,0.0332,0.4316,False
+Ablation: TRTD-R: no geodesic tracking (λ=1),TRTD-R: no geodesic tracking (λ=1),TRTD-R,mcc,0.8017,0.8164,-0.0147,-0.0206,-0.0096,-1.5734,10,160,0.002,0.0684,False
+Ablation: TRTD-R: no geodesic tracking (λ=1),TRTD-R: no geodesic tracking (λ=1),TRTD-R,mcc (stealth only),0.5811,0.5873,-0.0062,-0.0179,0.0055,-0.3127,10,40,0.3457,1.0,False
+Ablation: TRTD-R: fixed threshold (η=0),TRTD-R: fixed threshold (η=0),TRTD-R,mcc,0.8163,0.8164,-0.0001,-0.0013,0.0012,-0.0501,10,160,0.877,1.0,False
+Ablation: TRTD-R: fixed threshold (η=0),TRTD-R: fixed threshold (η=0),TRTD-R,mcc (stealth only),0.5807,0.5873,-0.0067,-0.0099,-0.0033,-1.1891,10,40,0.0078,0.1094,False
+Ablation: TRTD-R: DP σ=0.15 (full design),TRTD-R: DP σ=0.15 (full design),TRTD-R,mcc,0.1142,0.8164,-0.7022,-0.7187,-0.6841,-23.7528,10,160,0.002,0.0684,False
+Ablation: TRTD-R: DP σ=0.15 (full design),TRTD-R: DP σ=0.15 (full design),TRTD-R,mcc (stealth only),0.0664,0.5873,-0.5209,-0.5529,-0.4887,-9.5372,10,40,0.002,0.0684,False

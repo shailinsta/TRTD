@@ -1,0 +1,6 @@
+Step,Configuration,MCC (all drifts),MCC (stealth),False-isolation rate,Balanced accuracy,ΔMCC vs previous [95% CI],Holm p (all drifts),ΔMCC stealth vs previous [95% CI]
+"A0 / B0: distance only, fixed threshold",Distance (fixed θ),0.402 ± 0.037,0.186 ± 0.028,0.001 ± 0.001,0.638 ± 0.017,,,
+A1: + temporal residual,Fixed threshold,0.350 ± 0.025,0.278 ± 0.029,0.054 ± 0.005,0.634 ± 0.012,"-0.051 [-0.062, -0.040]",0.0332,"+0.092 [+0.073, +0.111]"
+A2: + adaptive threshold (= Full TRTD),Full TRTD,0.346 ± 0.021,0.271 ± 0.025,0.050 ± 0.004,0.630 ± 0.011,"-0.004 [-0.007, -0.001]",0.0488,"-0.007 [-0.011, -0.002]"
+B1: + adaptive threshold,Distance-only,0.375 ± 0.036,0.167 ± 0.021,0.001 ± 0.000,0.625 ± 0.016,"-0.026 [-0.028, -0.024]",0.0332,"-0.019 [-0.028, -0.011]"
+B2: + temporal residual (= Full TRTD),Full TRTD,0.346 ± 0.021,0.271 ± 0.025,0.050 ± 0.004,0.630 ± 0.011,"-0.029 [-0.040, -0.016]",0.0332,"+0.105 [+0.090, +0.120]"

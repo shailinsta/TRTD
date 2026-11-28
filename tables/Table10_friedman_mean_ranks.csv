@@ -1,0 +1,7 @@
+Variant,Mean rank (1 = best MCC),Friedman chi2,Friedman p,Blocks (dataset x drift cells),Nemenyi CD (alpha=0.05),Note
+Full TRTD,4.25,7.536,0.18374796087494114,16,1.885,"descriptive: cells are conditions, not replications"
+Distance-only,4.062,,,,,
+Fixed threshold,3.562,,,,,
+Full-rank,3.125,,,,,
+No noise,3.25,,,,,
+Distance (fixed θ),2.75,,,,,

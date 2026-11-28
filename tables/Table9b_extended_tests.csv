@@ -1,0 +1,18 @@
+Comparison,A,B,Metric,A mean,B mean,Mean difference (A − B),Bootstrap 95% CI low,Bootstrap 95% CI high,Cohen's d_z,Seeds (n),Paired runs,Sign-flip p (exact),Holm-adjusted p,"Significant (Holm, α=0.05)"
+"E1 path A, step 1: + temporal residual",Fixed threshold,Distance (fixed θ),mcc,0.3504,0.4016,-0.0513,-0.0619,-0.0399,-2.692,10,160,0.002,0.0332,True
+"E1 path A, step 1: + temporal residual",Fixed threshold,Distance (fixed θ),mcc (stealth only),0.278,0.1859,0.0921,0.0735,0.1109,2.9283,10,40,0.002,0.0332,True
+"E1 path A, step 2: + adaptive threshold",Full TRTD,Fixed threshold,mcc,0.3462,0.3504,-0.0041,-0.0073,-0.0007,-0.747,10,160,0.0488,0.0488,True
+"E1 path A, step 2: + adaptive threshold",Full TRTD,Fixed threshold,fir,0.0498,0.0541,-0.0043,-0.005,-0.0036,-3.461,10,160,0.002,0.0332,True
+"E1 path B, step 1: + adaptive threshold",Distance-only,Distance (fixed θ),mcc,0.3752,0.4016,-0.0264,-0.0284,-0.0244,-7.748,10,160,0.002,0.0332,True
+"E1 path B, step 1: + adaptive threshold",Distance-only,Distance (fixed θ),fir,0.0006,0.001,-0.0005,-0.0007,-0.0002,-1.1643,10,160,0.0156,0.0332,True
+"E1 path B, step 2: + temporal residual",Full TRTD,Distance-only,mcc,0.3462,0.3752,-0.029,-0.0404,-0.0164,-1.3912,10,160,0.0059,0.0332,True
+"E1 path B, step 2: + temporal residual",Full TRTD,Distance-only,mcc (stealth only),0.2713,0.1666,0.1047,0.09,0.1196,4.1,10,40,0.002,0.0332,True
+E4: Full TRTD vs Fed-Mahalanobis,Full TRTD,Fed-Mahalanobis,mcc,0.3462,0.6251,-0.2789,-0.3081,-0.2471,-5.3509,10,160,0.002,0.0332,True
+E4: Full TRTD vs Fed-Mahalanobis,Full TRTD,Fed-Mahalanobis,mcc (stealth only),0.2713,0.4667,-0.1954,-0.2352,-0.1547,-2.8727,10,40,0.002,0.0332,True
+E4: No-noise TRTD vs Fed-Mahalanobis,No noise,Fed-Mahalanobis,mcc,0.3429,0.6251,-0.2822,-0.3121,-0.2486,-5.1835,10,160,0.002,0.0332,True
+E4: Full TRTD vs Fed-IsolationForest,Full TRTD,Fed-IsolationForest,mcc,0.3462,0.7583,-0.412,-0.4258,-0.3985,-17.3181,10,160,0.002,0.0332,True
+E4: Full TRTD vs Fed-IsolationForest,Full TRTD,Fed-IsolationForest,mcc (stealth only),0.2713,0.5315,-0.2602,-0.2817,-0.2385,-7.046,10,40,0.002,0.0332,True
+E4: No-noise TRTD vs Fed-IsolationForest,No noise,Fed-IsolationForest,mcc,0.3429,0.7583,-0.4154,-0.4293,-0.4025,-18.032,10,160,0.002,0.0332,True
+E4: Full TRTD vs Fed-Autoencoder,Full TRTD,Fed-Autoencoder,mcc,0.3462,0.7625,-0.4163,-0.4275,-0.4034,-19.9407,10,160,0.002,0.0332,True
+E4: Full TRTD vs Fed-Autoencoder,Full TRTD,Fed-Autoencoder,mcc (stealth only),0.2713,0.5138,-0.2425,-0.2679,-0.218,-5.7221,10,40,0.002,0.0332,True
+E4: No-noise TRTD vs Fed-Autoencoder,No noise,Fed-Autoencoder,mcc,0.3429,0.7625,-0.4197,-0.4308,-0.4061,-19.7485,10,160,0.002,0.0332,True

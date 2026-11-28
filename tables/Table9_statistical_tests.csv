@@ -1,0 +1,8 @@
+RQ,Comparison,Metric,Better if,A mean,B mean,Mean difference (A − B),Bootstrap 95% CI low,Bootstrap 95% CI high,Cohen's d_z,Seeds (n),Paired runs,Sign-flip p (exact),Holm-adjusted p,"Conclusion (Holm, α=0.05)"
+RQ1,Full TRTD vs Distance-only,mcc,higher,0.3462,0.3752,-0.029,-0.0404,-0.0164,-1.3912,10,160,0.0059,0.0234,A worse (significant)
+RQ2,Full TRTD vs Distance-only,recovery_latency,lower,2.4114,2.7905,-0.3791,-0.8189,0.082,-0.4897,10,66,0.1562,0.2148,no significant difference
+RQ3,Full TRTD vs Fixed threshold,fir,lower,0.0498,0.0541,-0.0043,-0.005,-0.0036,-3.461,10,160,0.002,0.0137,A better (significant)
+RQ3b,Full TRTD vs Fixed threshold,mcc,higher,0.3462,0.3504,-0.0041,-0.0073,-0.0007,-0.747,10,160,0.0488,0.1465,no significant difference
+RQ4,Full TRTD vs Full-rank,mcc,higher,0.3462,0.3644,-0.0182,-0.0219,-0.0145,-2.9105,10,160,0.002,0.0137,A worse (significant)
+RQ5,Full TRTD vs Distance-only,mcc (stealth only),higher,0.2713,0.1666,0.1047,0.09,0.1196,4.1,10,40,0.002,0.0137,A better (significant)
+Privacy cost,Full TRTD vs No noise,mcc,higher,0.3462,0.3429,0.0034,-0.0003,0.0066,0.5687,10,160,0.1074,0.2148,no significant difference

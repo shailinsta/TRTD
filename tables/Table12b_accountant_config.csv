@@ -1,0 +1,13 @@
+Item,Setting
+Mechanism,Gaussian mechanism on each client release (tangent in normal coordinates at the public state P)
+Clipping,Frobenius norm ≤ C = 1.0 before noise
+Noise,"N(0, (σC)² I) on every entry of the d × d tangent, then symmetrised (post-processing)"
+Adjacency / sensitivity,add/remove one client-round update; L2 sensitivity = C (clip)
+Privacy unit,one client; each client releases once per round
+Releases per client,3 warm-up + 24 scored = 27
+Sampling,"none (all K clients participate every round), so no amplification by subsampling"
+Accounting,"Rényi DP, RDP(α) = T·α/(2σ²), orders α ∈ (1, 1024]"
+Conversion,ε = min_α [RDP(α) + log((α−1)/α) − (log δ + log α)/(α−1)] (Balle et al. 2020; as in Opacus)
+δ,1e-05
+Post-processing,"symmetrisation, rank-r truncation, server averaging, Exp map"
+Not covered,"session verification (local), the scaler fitted on warm-up data, and the baselines (no noise)"
