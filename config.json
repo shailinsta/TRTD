@@ -1,0 +1,237 @@
+{
+  "version": "TRTD-6.0",
+  "datasets": [
+    "UNSW-NB15",
+    "NF-CSE-CIC-IDS2018",
+    "CIDDS-001",
+    "Edge-IIoTset"
+  ],
+  "drift_types": [
+    "abrupt",
+    "gradual",
+    "recurring",
+    "stealth"
+  ],
+  "K": 10,
+  "warmup_rounds": 3,
+  "scored_rounds": 24,
+  "window": 80,
+  "d": 16,
+  "rank": 6,
+  "clip_C": 1.0,
+  "sigma": 0.15,
+  "sigma_sweep": [
+    0.0,
+    0.05,
+    0.15,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0
+  ],
+  "privacy_sweep_drift": "abrupt",
+  "theta0": 0.55,
+  "eta": 0.12,
+  "theta_bounds": [
+    0.0,
+    1.0
+  ],
+  "band": 0.15,
+  "alpha": 2.0,
+  "beta": 2.5,
+  "gamma": 0.4,
+  "delta": 0.1,
+  "seeds": [
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "calib_quantile": 0.95,
+  "calib_chains_per_client": 5,
+  "ema_rate": 0.05,
+  "baseline_update": "round_median",
+  "cov_eps": 0.005,
+  "eig_bounds": [
+    0.01,
+    50.0
+  ],
+  "zclip": 10.0,
+  "scaler": "whiten",
+  "residual_mode": "outward",
+  "threshold_direction": "relax",
+  "clip_space": "normal",
+  "velocity": "airm",
+  "threshold_map": "linear",
+  "trust_velocity": "linear",
+  "exp_guard": 10.0,
+  "dirichlet_alpha": 0.5,
+  "p_onset": 0.15,
+  "p_recover": 0.3,
+  "attack_share_range": [
+    0.3,
+    0.8
+  ],
+  "benign_regime_B_share": [
+    0.2,
+    0.8
+  ],
+  "update_attack_fraction": 0.2,
+  "stealth_mode": "geodesic_matched",
+  "stealth_share_range": [
+    0.05,
+    0.45
+  ],
+  "stealth_n_categories": 2,
+  "stealth_share_grid": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "stealth_benign_like_frac": 0.3,
+  "stealth_rotation": 3,
+  "attack_window_threshold": 0.15,
+  "change_point_frac": 0.3333333333333333,
+  "gradual_ramp_frac": 0.3333333333333333,
+  "recurring_block": 4,
+  "recovery_fraction": 0.95,
+  "recovery_smoothing": 3,
+  "recovery_min_pre_mcc": 0.05,
+  "ece_bins": 10,
+  "rdp_delta": 1e-05,
+  "dp_adjacency": "add/remove one client-round update; L2 sensitivity = C (clip)",
+  "bytes_per_value": 8,
+  "corr_threshold": 0.98,
+  "winsor_quantiles": [
+    0.001,
+    0.999
+  ],
+  "skew_log_threshold": 2.0,
+  "max_onehot_levels": 10,
+  "max_categorical_cardinality": 200,
+  "fs_sample": 200000,
+  "split_seed": 0,
+  "test_frac": 0.3,
+  "cap_benign": 200000,
+  "cap_per_attack_category": 40000,
+  "min_test_rows_per_category": 20,
+  "baselines": [
+    "Fed-Mahalanobis",
+    "Fed-IsolationForest",
+    "Fed-Autoencoder"
+  ],
+  "baseline_flag_quantile": 0.95,
+  "baseline_isolate_quantile": 0.99,
+  "iforest_trees_per_client": 25,
+  "iforest_max_samples": 64,
+  "ae_hidden": 8,
+  "ae_epochs": 30,
+  "ae_lr": 0.1,
+  "trtdr_components": "auto",
+  "trtdr_aggregate": "soft90",
+  "trtdr_geodesic_step": 0.5,
+  "trtdr_beta": 0.0,
+  "trtdr_sigma": 0.0,
+  "trtdr_warmup_em_iters": 5,
+  "trtdr_round_em_iters": 1,
+  "trtdr_dp_mode": "central",
+  "trtdr_dp_sigma": 0.15,
+  "trtdr_eig_floor": 0.05,
+  "trtdr_fuse_weight": 0.5,
+  "trtdr_auto_M": [
+    4,
+    8,
+    16
+  ],
+  "trtdr_peer_weight": 0.5,
+  "trtdr_transform": "none",
+  "trtdr_view2": "single-gaussianize",
+  "trtdr_view2_weight": 2.0,
+  "trtdr_isolate_quantile": 0.99,
+  "bootstrap_resamples": 10000,
+  "alpha_level": 0.05,
+  "max_minutes_per_session": null,
+  "variants": {
+    "Full TRTD": {},
+    "Distance-only": {
+      "beta": 0.0
+    },
+    "Fixed threshold": {
+      "eta": 0.0
+    },
+    "Full-rank": {
+      "rank": "full"
+    },
+    "No noise": {
+      "sigma": 0.0
+    },
+    "Distance (fixed \u03b8)": {
+      "beta": 0.0,
+      "eta": 0.0
+    }
+  },
+  "trtdr_variants": {
+    "TRTD-R": {},
+    "TRTD-R-DP (compact, \u03c3=0.15)": {
+      "M": "1",
+      "lam": "0.2",
+      "view2": "none",
+      "sigma": "dp"
+    },
+    "TRTD-R-DP (compact, \u03c3=0.5)": {
+      "M": "1",
+      "lam": "0.2",
+      "view2": "none",
+      "sigma": "0.5"
+    },
+    "TRTD-R: v5 design": {
+      "agg": "q75",
+      "view2": "none",
+      "iso_q": "0"
+    },
+    "TRTD-R: no single-state view": {
+      "view2": "none"
+    },
+    "TRTD-R: q75 aggregate (no soft exceedance)": {
+      "agg": "q75"
+    },
+    "TRTD-R: no peer reference": {
+      "peer": "0.0"
+    },
+    "TRTD-R: band isolation rule": {
+      "iso_q": "0"
+    },
+    "TRTD-R: single state only (M=1)": {
+      "M": "1",
+      "view2": "none"
+    },
+    "TRTD-R: fixed M=8": {
+      "M": "8"
+    },
+    "TRTD-R: no geodesic tracking (\u03bb=1)": {
+      "lam": "1.0"
+    },
+    "TRTD-R: fixed threshold (\u03b7=0)": {
+      "eta": "0.0"
+    },
+    "TRTD-R: DP \u03c3=0.15 (full design)": {
+      "sigma": "dp"
+    }
+  },
+  "config_hash": "302aa743a2c2",
+  "smoke_test": false
+}

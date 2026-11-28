@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "pyarrow": "26.0.1",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 2,
+  "ram_gb": 8.4,
+  "colab": false,
+  "date": "2026-11-28T06:59:55"
+}
