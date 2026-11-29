@@ -1,4 +1,4 @@
-# TRTD: Temporal Riemannian Trust Deformation
+# Geodesic SPD-Manifold Trust Assessment and Mixture Modeling for Drift-Adaptive Federated Zero-Trust Intrusion Detection
 
 **Research code for drift-adaptive continuous verification in federated network intrusion detection.**
 
